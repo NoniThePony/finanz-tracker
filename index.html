@@ -33,7 +33,6 @@
             font-weight: bold;
             text-transform: uppercase;
         }
-        /* Ausgewählte Bezahler Styles */
         .payer-option {
             transition: all 0.2s ease-in-out;
         }
@@ -49,7 +48,6 @@
             border-color: #be123c;
             box-shadow: 0 4px 6px -1px rgba(225, 29, 72, 0.3);
         }
-        /* Overlay Styles */
         #profile-selection-overlay {
             position: fixed;
             inset: 0;
@@ -240,39 +238,55 @@
         const supabase = supabase.createClient(supabaseUrl, supabaseKey)
 
         let transactions = []
-        let currentProfile = localStorage.getItem('finanz_profile') || null
+        let currentProfile = localStorage.getItem('finanz_profile')
 
-        // Profil-Logik
         const loginOverlay = document.getElementById('profile-selection-overlay')
         const welcomeMsg = document.getElementById('welcome-msg')
 
+        // Initialisierung
+        function init() {
+            if (!currentProfile) {
+                loginOverlay.classList.remove('hidden')
+            } else {
+                updateProfileUI()
+            }
+            fetchTransactions()
+        }
+
         function selectProfile(profile) {
-            localStorage.setItem('finanz_profile', profile)
-            currentProfile = profile
-            loginOverlay.classList.add('hidden')
-            updateProfileUI()
+            try {
+                localStorage.setItem('finanz_profile', profile)
+                currentProfile = profile
+                
+                // Sicherstellen, dass das Overlay verschwindet
+                loginOverlay.style.display = 'none'
+                loginOverlay.classList.add('hidden')
+                
+                updateProfileUI()
+                console.log('Profil gewählt:', profile)
+            } catch (e) {
+                console.error('Fehler bei Profilauswahl:', e)
+            }
         }
 
         function showProfileSelection() {
+            loginOverlay.style.display = 'flex'
             loginOverlay.classList.remove('hidden')
         }
 
         function updateProfileUI() {
             if (!currentProfile) return
             welcomeMsg.innerText = `Hallo ${currentProfile}`
-            // Update UI logic
-            updateUI()
-        }
-
-        // Initialisierung
-        window.onload = () => {
-            if (!currentProfile) {
-                loginOverlay.classList.remove('hidden')
-            } else {
-                currentProfile = localStorage.getItem('finanz_profile')
-                updateProfileUI()
+            
+            // Setze das Standard-Radio-Feld auf das gewählte Profil
+            const radioInputs = document.getElementsByName('payer')
+            for (let input of radioInputs) {
+                if (input.value === currentProfile) {
+                    input.checked = true
+                }
             }
-            fetchTransactions()
+            updatePayerUI()
+            updateUI()
         }
 
         function updatePayerUI() {
@@ -289,9 +303,6 @@
                 mausLabel.classList.add('selected-maus');
             }
         }
-
-        // Initial visual state
-        updatePayerUI();
 
         async function fetchTransactions() {
             const { data, error } = await supabase
@@ -328,14 +339,12 @@
 
             let filtered = transactions
 
-            // 1. Type Filter
             if (filterType === 'shared') {
                 filtered = filtered.filter(t => !t.is_private)
             } else if (filterType === 'private') {
                 filtered = filtered.filter(t => t.is_private)
             }
 
-            // 2. Time Filter
             if (filterTime === 'today') {
                 filtered = filtered.filter(t => t.date.split('T')[0] === todayStr)
             } else if (filterTime === 'thisMonth') {
@@ -419,7 +428,6 @@
                 date: new Date().toISOString()
             }
 
-            // Supabase Insert
             const { error } = await supabase
                 .from('transactions')
                 .insert([entry])
@@ -428,17 +436,13 @@
                 console.error('Fehler beim Speichern:', error)
                 alert('Fehler beim Speichern des Eintrags.')
             } else {
-                // Refresh data
                 await fetchTransactions()
-                
-                // Reset form
                 document.getElementById('input-desc').value = ''
                 document.getElementById('input-amount').value = ''
             }
         }
 
-        // Initial Fetch
-        fetchTransactions()
+        init()
     </script>
 </body>
 </html>
