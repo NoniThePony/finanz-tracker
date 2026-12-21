@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Architektur | Ollama & Hermes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #0f172a;
+            font-family: 'Inter', sans-serif;
+            color: #f8fafc;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        }
+        .card {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #6366f1;
+        }
+        .flow-line {
+            stroke: #6366f1;
+            stroke-width: 2;
+            stroke-dasharray: 8;
+            animation: dash 20s linear infinite;
+        }
+        @keyframes dash {
+            to { stroke-dashoffset: -100; }
+        }
+        .node {
+            fill: #6366f1;
+            filter: drop-shadow(0 0 8px #6366f1);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-12">
+    <div class="max-w-4xl mx-auto">
+        <header class="text-center mb-16">
+            <h1 class="text-4xl font-extrabold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-purple-400">
+                Deine Lokale KI Architektur
+            </h1>
+            <p class="text-slate-400 text-lg">So arbeiten Ollama und Hermes Agent zusammen auf deinem System.</p>
+        </header>
+
+        <!-- Architecture Diagram -->
+        <div class="relative mb-20">
+            <div class="absolute inset-0 flex justify-center items-center">
+                <svg width="600" height="400" class="opacity-30">
+                    <line x1="100" y1="200" x2="500" y2="200" class="flow-line" />
+                </svg>
+            </div>
+            
+            <div class="grid grid-cols-3 gap-8 relative z-10">
+                <!-- User -->
+                <div class="text-center">
+                    <div class="w-24 h-24 bg-white rounded-full mx-auto flex items-center justify-center shadow-lg mb-4 border-4 border-indigo-500">
+                        <i class="fas fa-user text-3xl text-slate-900"></i>
+                    </div>
+                    <h3 class="font-bold text-xl">Du (User)</h3>
+                    <p class="text-slate-400 text-sm">Gib Befehle ein</p>
+                </div>
+
+                <!-- Hermes -->
+                <div class="text-center">
+                    <div class="w-32 h-32 bg-indigo-600 rounded-2xl mx-auto flex items-center justify-center shadow-2xl mb-4 border-4 border-white">
+                        <i class="fas fa-robot text-4xl text-white"></i>
+                    </div>
+                    <h3 class="font-bold text-xl text-indigo-400">Hermes Agent</h3>
+                    <p class="text-slate-400 text-sm">Das Gehirn<br>(Logik & Tools)</p>
+                </div>
+
+                <!-- Ollama -->
+                <div class="text-center">
+                    <div class="w-24 h-24 bg-slate-800 rounded-full mx-auto flex items-center justify-center shadow-lg mb-4 border-4 border-slate-600">
+                        <i class="fas fa-microchip text-3xl text-white"></i>
+                    </div>
+                    <h3 class="font-bold text-xl">Ollama</h3>
+                    <p class="text-slate-400 text-sm">Der Motor<br>(Modell-Runner)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Explanations -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="card p-6">
+                <i class="fas fa-brain text-indigo-500 text-2xl mb-4"></i>
+                <h4 class="text-lg font-bold mb-2">1. Der User</h4>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Du gibst eine Aufgabe ein (z.B. "Schreibe eine Python-Funktion" oder "Analysiere meine Ausgaben").
+                </p>
+            </div>
+
+            <div class="card p-6">
+                <i class="fas fa-gears text-indigo-500 text-2xl mb-4"></i>
+                <h4 class="text-lg font-bold mb-2">2. Hermes Agent</h4>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Hermes entscheidet, welche Tools (Dateien, Terminal, Websuche) nötig sind. Er plant die Schritte und steuert die Ausführung.
+                </p>
+            </div>
+
+            <div class="card p-6">
+                <i class="fas fa-server text-indigo-500 text-2xl mb-4"></i>
+                <h4 class="text-lg font-bold mb-2">3. Ollama & GPU</h4>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Ollama liefert die "Rechenkraft". Er nimmt die Anweisungen von Hermes und nutzt deine Grafikkarte, um die Antworten der KI zu generieren.
+                </p>
+            </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="mt-16 p-8 bg-indigo-900/30 border border-indigo-500/30 rounded-2xl text-center">
+            <h3 class="text-xl font-bold mb-4">Warum diese Architektur?</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <p class="text-indigo-300 font-bold mb-1">Datenschutz</p>
+                    <p class="text-slate-400 text-sm">Alles läuft lokal auf deinem Rechner. Keine Daten verlassen dein System.</p>
+                </div>
+                <div>
+                    <p class="text-indigo-300 font-bold mb-1">Leistung</p>
+                    <p class="text-slate-400 text-sm">Durch Ollama nutzt du die volle Kraft deiner GPU für schnelle Antworten.</p>
+                </div>
+                <div>
+                    <p class="text-indigo-300 font-bold mb-1">Funktionalität</p>
+                    <p class="text-slate-400 text-sm">Hermes gibt der KI "Hände" (Tools), damit sie echte Aufgaben erledigen kann.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
