@@ -1,0 +1,56 @@
+Pflichtenheft: Finanz-App „Katze & Maus“
+1. Projektübersicht
+Ziel ist die Entwicklung einer mobilen Web-App (PWA), mit der zwei Nutzer („Katze“ und „Maus“) ihre täglichen Ausgaben verwalten können. Das System muss strikt zwischen privaten Ausgaben und gemeinsamen (geteilten) Ausgaben unterscheiden können.
+
+2. Technische Spezifikationen
+Frontend: Web-App (HTML, CSS, JavaScript/TypeScript).
+Hosting: GitHub Pages (statische Website).
+Backend / Datenbank: Supabase (PostgreSQL).
+Plattform: Mobile-First Design (Optimiert für Smartphone-Browser).
+3. Funktionale Anforderungen
+3.1 Datenerfassung (Input-Maske)
+Eingabefelder:
+Betrag (Numerisch, Pflichtfeld).
+Beschreibung (Text).
+Kategorie (Dropdown: z. B. Lebensmittel, Freizeit, Miete).
+Zahler (Dropdown: Katze, Maus).
+Datum (Standard: Heute).
+Privat-Modus: Ein Toggle-Switch („Privat?“), der bestimmt, ob die Ausgabe nur für den jeweiligen Nutzer oder als gemeinsames Geld zählt.
+Validierung: Verbot negativer Beträge; Pflichtfelder müssen ausgefüllt sein.
+3.2 Dashboard & Statistiken
+Quick-Stats: Anzeige der Summen für den aktuellen Monat:
+Gemeinsames Saldo (Alle Einträge mit ist_privat: false).
+Persönlicher Überblick (Ausgaben des Nutzers mit ist_privat: true + Anteil am gemeinsamen Saldo).
+Transaktionsliste: Anzeige der letzten 5–10 Aktivitäten in chronologischer Reihenfolge.
+3.3 Dynamische Zeitfilter
+Die App muss Daten basierend auf folgenden Auswahlmöglichkeiten filtern:
+
+Diese Woche: Filter für die letzten 7 Tage.
+Dieser Monat: Filter für den aktuellen Kalendermonat.
+Monatswahl: Manuelle Auswahl eines spezifischen Monats via Dropdown.
+Jahresansicht: Aggregierte Ansicht der Ausgaben pro Monat für ein gewähltes Jahr.
+4. Datenmodell (Datenbankstruktur)
+Die Tabelle expenses in Supabase soll folgende Spalten enthalten:
+
+Spalte
+Datentyp
+Beschreibung
+id	UUID	Eindeutige Primärschlüssel-ID
+datum	TIMESTAMPTZ	Zeitstempel des Kaufs (ISO-Format)
+betrag	FLOAT	Kosten des Kaufs
+zahler	TEXT	"Katze" oder "Maus"
+beschreibung	TEXT	Kurzbeschreibung
+kategorie	TEXT	Kategorie des Ausgabens
+ist_privat	BOOLEAN	true = privat, false = gemeinsam
+created_at	TIMESTAMPTZ	Automatischer Zeitstempel der Erstellung
+5. Nicht-funktionale Anforderungen
+Benutzerführung (UX): Intuitive Navigation zwischen den Zeitansichten (Tab-System oder oberes Dropdown).
+Design: Farbschema und Icons sollen sich je nach Rolle (Katze/Maus) leicht anpassen oder kennzeichnen.
+Performance: Schnelle Ladezeiten der Dashboard-Daten durch effiziente Abfragen an Supabase.
+6. Projektphasen (Roadmap)
+Daten-Management: Einrichtung Supabase-Tabelle, RLS (Row Level Security) Konfiguration und API-Anbindung.
+Eingabemaske: UI-Entwicklung des Formulars und Validierungslogik.
+Dashboard: Aufbau der Quick-Stats und der Transaktionsliste.
+Zeitfilter: Implementierung der Filterlogik für Woche, Monat und Jahr.
+Verfeinerung: CSS-Styling, Animationen und finales Testing auf Mobilgeräten.
+Status: Bereit für Phase 1 (Datenstruktur & Supabase-Anbindung).
